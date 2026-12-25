@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="Seva AI helps you explore public services, prepare documents, and understand application steps.">
+  <title>Seva AI — Your Service Companion</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="Seva AI home"><span class="brand-mark">S</span><span><b>Seva AI</b><small>Service Companion</small></span></a>
+    <button class="new-chat" id="newChatBtn"><span>＋</span> New conversation</button>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+    <button class="nav-item" data-view="chat"><span>◉</span> Ask Seva AI <span class="nav-pill">AI</span></button>
+    <button class="nav-item" data-view="services"><span>▦</span> Service directory</button>
+    <button class="nav-item" data-view="saved"><span>♡</span> Saved services</button>
+    <div class="sidebar-bottom">
+      <div class="help-card"><span class="help-icon">✦</span><b>Need a little help?</b><p>Ask about documents, eligibility, or application steps.</p><button id="helpChatBtn">Start a chat →</button></div>
+      <div class="user-row"><div class="avatar">S</div><div><b>Guest user</b><small>Personal service space</small></div><span class="more">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="breadcrumb"><span>Seva AI</span><span class="crumb-sep">/</span><b id="pageCrumb">Overview</b></div>
+      <div class="top-actions"><span class="status-dot"></span><span class="online-label">Service guide online</span><button class="icon-btn" id="themeBtn" title="Toggle appearance" aria-label="Toggle appearance">◐</button></div>
+    </header>
+
+    <section class="view active" id="view-home">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="sparkle">✦</span> YOUR EVERYDAY SERVICE COMPANION</div><h1>Good day. <span>How can we help?</span></h1><p class="lead">Find services, understand the steps, and get your documents ready — all in one place.</p></div><div class="welcome-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-circle">✦</div><div class="art-leaf">❧</div></div></div>
+      <div class="hero-search"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search a service, document, or question…" autocomplete="off"><kbd>↵</kbd></div>
+      <div class="quick-prompts"><span>Try asking</span><button class="prompt-chip" data-prompt="How do I apply for a caste certificate?">Caste certificate</button><button class="prompt-chip" data-prompt="What documents are needed for a ration card?">Ration card</button><button class="prompt-chip" data-prompt="How can I find scholarships?">Scholarships</button></div>
+      <div class="section-heading"><div><h2>Explore by category</h2><p>Start with the service area you need.</p></div><button class="text-link" data-go="services">View all services <span>→</span></button></div>
+      <div class="category-grid">
+        <button class="category-card lilac" data-category="Identity & certificates"><span class="category-icon">▤</span><span class="card-arrow">↗</span><b>Identity & certificates</b><small>Income, caste, residence and more</small><span class="category-count">04 service guides</span></button>
+        <button class="category-card mint" data-category="Welfare & benefits"><span class="category-icon">♡</span><span class="card-arrow">↗</span><b>Welfare & benefits</b><small>Food support and public benefits</small><span class="category-count">03 service guides</span></button>
+        <button class="category-card peach" data-category="Education"><span class="category-icon">⌑</span><span class="card-arrow">↗</span><b>Education</b><small>Scholarships and student support</small><span class="category-count">03 service guides</span></button>
+        <button class="category-card blue" data-category="Work & livelihood"><span class="category-icon">⌁</span><span class="card-arrow">↗</span><b>Work & livelihood</b><small>Employment and worker services</small><span class="category-count">03 service guides</span></button>
+      </div>
+      <div class="section-heading service-heading"><div><h2>Popular service guides</h2><p>Clear steps to help you prepare with confidence.</p></div><button class="text-link" data-go="services">Browse directory <span>→</span></button></div>
+      <div class="service-list" id="popularServices"></div>
+      <div class="trust-note"><span>ⓘ</span><p><b>A helpful starting point, not an official decision.</b> Rules, fees, eligibility, and documents can change. Always confirm details with the relevant government portal or office.</p></div>
+    </section>
+
+    <section class="view" id="view-services">
+      <div class="page-intro"><div class="eyebrow">SERVICE DIRECTORY</div><h1>Find the right <span>service.</span></h1><p class="lead">Browse practical guides and checklists for common public services in India.</p></div>
+      <div class="directory-tools"><div class="hero-search compact"><span class="search-icon">⌕</span><input id="directorySearch" placeholder="Search services…" autocomplete="off"></div><select id="categoryFilter" aria-label="Filter category"><option value="all">All categories</option><option>Identity & certificates</option><option>Welfare & benefits</option><option>Education</option><option>Work & livelihood</option><option>Local services</option></select></div>
+      <div class="result-count" id="resultCount"></div><div class="service-list directory-list" id="allServices"></div>
+    </section>
+
+    <section class="view" id="view-saved">
+      <div class="page-intro"><div class="eyebrow">YOUR PERSONAL SHORTLIST</div><h1>Saved <span>services.</span></h1><p class="lead">Keep useful guides close by for when you need them.</p></div>
+      <div class="service-list" id="savedServices"></div>
+    </section>
+
+    <section class="view" id="view-chat">
+      <div class="chat-layout">
+        <div class="chat-main">
+          <div class="chat-header"><div class="bot-avatar">✦</div><div><h2>Chat with Seva AI</h2><p><span class="status-dot"></span> Service guide assistant <span class="beta-tag">PREVIEW</span></p></div><button class="icon-btn chat-clear" id="clearChat" title="Clear conversation">↻</button></div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="message assistant"><div class="message-avatar">S</div><div class="bubble-wrap"><span class="sender">Seva AI <small>just now</small></span><div class="bubble"><p>Namaste! 👋 I'm here to help you understand public services.</p><p>You can ask me about documents, application steps, eligibility basics, or where to find official information.</p><p class="muted">What would you like help with today?</p></div><div class="suggestion-row"><button data-prompt="How do I apply for an income certificate?">Income certificate</button><button data-prompt="What documents do I need for a ration card?">Ration card documents</button><button data-prompt="How do I find a scholarship?">Scholarships</button></div></div></div>
+          </div>
+          <div class="chat-composer"><div class="composer-tools"><span class="secure-note">✦ Helpful guidance, one step at a time</span><span id="voiceStatus" class="voice-status"></span></div><div class="composer-box"><textarea id="chatInput" rows="1" placeholder="Ask a question about a public service…" aria-label="Your message"></textarea><button class="voice-btn" id="voiceBtn" title="Speak your question" aria-label="Voice input">🎙</button><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div><div class="composer-foot">Enter to send · Shift + Enter for a new line <span>Voice availability depends on your browser.</span></div></div>
+        </div>
+        <aside class="chat-aside"><div class="aside-card"><div class="aside-title"><span>✧</span><b>Ways I can help</b></div><button class="help-topic" data-prompt="Help me make a document checklist for an income certificate."><span class="topic-icon">☷</span><span><b>Document checklist</b><small>Know what to prepare</small></span><span>→</span></button><button class="help-topic" data-prompt="Explain the usual steps for applying for a certificate."><span class="topic-icon">⇢</span><span><b>Application steps</b><small>Understand the process</small></span><span>→</span></button><button class="help-topic" data-prompt="How can I check whether I may qualify for a scholarship?"><span class="topic-icon">✧</span><span><b>Eligibility basics</b><small>Learn what to check</small></span><span>→</span></button><button class="help-topic" data-prompt="Show me official government websites for public services in India."><span class="topic-icon">◎</span><span><b>Official portals</b><small>Find trusted starting points</small></span><span>→</span></button></div><div class="aside-card privacy-card"><span class="privacy-icon">♧</span><b>Your privacy matters</b><p>Don't share Aadhaar numbers, passwords, bank details, OTPs, or other sensitive personal information in chat.</p></div><div class="aside-card voice-card"><div class="voice-wave">◖ )))</div><b>Try voice chat</b><p>Tap the microphone to speak, or use “Read aloud” on a response when supported.</p><button id="voiceHelpBtn">Check voice support →</button></div></aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-detail">
+      <button class="back-link" id="backToServices">← Back to services</button><div id="serviceDetail"></div>
+    </section>
+
+    <footer class="app-footer"><span>✦ Seva AI</span><span>Designed to make public services easier to understand.</span><span>Independent guide · Not a government website</span></footer>
+  </main>
+</div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
